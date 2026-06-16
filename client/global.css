@@ -1,0 +1,183 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme - public creative studio system
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+  */
+  :root {
+    --background: 42 33% 97%;
+    --foreground: 210 24% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 24% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 24% 12%;
+
+    --primary: 160 62% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 37 92% 54%;
+    --secondary-foreground: 210 24% 12%;
+
+    --muted: 210 14% 88%;
+    --muted-foreground: 210 12% 38%;
+
+    --accent: 207 74% 43%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 18% 87%;
+    --input: 210 18% 92%;
+    --ring: 160 62% 32%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 42 33% 97%;
+    --sidebar-foreground: 210 24% 12%;
+    --sidebar-primary: 160 62% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 18% 92%;
+    --sidebar-accent-foreground: 210 24% 12%;
+    --sidebar-border: 210 18% 87%;
+    --sidebar-ring: 160 62% 32%;
+  }
+
+  .dark {
+    --background: 210 24% 10%;
+    --foreground: 42 33% 96%;
+
+    --card: 210 22% 15%;
+    --card-foreground: 42 33% 96%;
+
+    --popover: 210 22% 15%;
+    --popover-foreground: 42 33% 96%;
+
+    --primary: 158 56% 49%;
+    --primary-foreground: 210 24% 10%;
+
+    --secondary: 39 95% 59%;
+    --secondary-foreground: 210 24% 10%;
+
+    --muted: 210 18% 25%;
+    --muted-foreground: 42 20% 72%;
+
+    --accent: 206 78% 58%;
+    --accent-foreground: 210 24% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 24% 10%;
+
+    --border: 210 18% 24%;
+    --input: 210 18% 24%;
+    --ring: 158 56% 49%;
+
+    --sidebar-background: 210 24% 10%;
+    --sidebar-foreground: 42 33% 96%;
+    --sidebar-primary: 158 56% 49%;
+    --sidebar-primary-foreground: 210 24% 10%;
+    --sidebar-accent: 210 18% 24%;
+    --sidebar-accent-foreground: 42 33% 96%;
+    --sidebar-border: 210 18% 24%;
+    --sidebar-ring: 158 56% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .gradient-blur {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gradient-blur::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(36, 150, 117, 0.12) 0%, rgba(35, 126, 185, 0.08) 50%, transparent 100%);
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass {
+    background: rgba(20, 20, 35, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glow-border {
+    position: relative;
+    border: 1px solid transparent;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)) border-box;
+  }
+
+  .section-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(36, 150, 117, 0.06) 0%,
+      rgba(235, 160, 42, 0.08) 100%
+    );
+  }
+
+  .dark .section-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(36, 150, 117, 0.1) 0%,
+      rgba(35, 126, 185, 0.1) 100%
+    );
+  }
+
+  .animation-delay-1000 {
+    animation-delay: 1000ms;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2000ms;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
